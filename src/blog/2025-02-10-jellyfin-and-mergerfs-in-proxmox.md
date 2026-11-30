@@ -18,12 +18,12 @@ One of its core components being [mergerfs](https://trapexit.github.io/mergerfs/
 
 If just one thing is taken away, let it be "union filesystem." Essentially, mergerfs lets you pool multiple directories or filesystems into a single mount point. There are many reasons you might want to achieve this, but my use case is for serving media and metadata for Jellyfin together efficiently.
 
-### A top-down view
+### A Top-Down View
 More specifically, the media itself, located on a NAS, is mounted as an SMB share on the Proxmox host. This share is passed to the Jellyfin container as a R/O mount point. The metadata - including .nfo's, images, and subtitles - are located directly in the container.
 
 ![Proxmox with mergerfs flow chart](/uploads/mermaid/jellyfin-mergerfs-proxmox.svg)
 
-### Why merge these directories?
+### Why Merge These Directories?
 While I've always preferred the concept of keeping metadata next to my media files, two deal breakers have deterred me:
 
 1. **Security**: The media share accessed by Jellyfin must be read-only. I don't want the container to have any means to delete or alter data on my NAS. Of course, this means Jellyfin wouldn't be able to create or modify metadata next to the media.
@@ -65,7 +65,7 @@ Note the `ro=1` setting that ensures the mount point is read-only.
 
 After a quick reboot, a read-only `/mnt/media` mount point should pop up on the Jellyfin container.
 
-#### The merge
+#### The Merge
 
 It's important to first understand the layout of the directories involved in the merge. Here is a sample from my media mount:
 

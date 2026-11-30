@@ -1,5 +1,5 @@
 ---
-title: A poem on software bloat
+title: A Poem on Software Bloat
 tags: ["poetry", "programming"]
 created: "2025-11-18 00:00:00 America/New_York"
 ---

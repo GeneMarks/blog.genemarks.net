@@ -1,12 +1,12 @@
 ---
-title: Starting processes in job objects with C#
+title: Starting Processes in Job Objects with C#
 tags: ["tutorial", "programming"]
 created: "2026-01-28 00:00:00 America/New_York"
 ---
 
 Raymond Chen wrote a helpful [article](https://devblogs.microsoft.com/oldnewthing/20230209-00/?p=107812) explaining the safest method of starting a process directly in a job object on Windows 10 and above. (I say "safest", because it avoids a pesky race condition cleanly and effectively; but more on that later.) Working directly with the Windows API in C# is a different story. Nevertheless, it's something we must do when attempting to replicate Chen's logic.
 
-### Creating a job object
+### Creating a Job Object
 It's recommended that modern .NET apps use [CsWin32](https://github.com/microsoft/CsWin32) for P/Invoke support, so that's what we'll do. At this point, our `NativeMethods.txt` only needs one entry:
 
 ```
@@ -27,7 +27,7 @@ public static SafeFileHandle CreateJobHandle()
 }
 ```
 
-#### As an aside
+#### As an Aside
 You'll notice I won't take up space writing any error handling in this article. As a general WinAPI rule, when a system function fails, it will usually return `0`. To obtain the error code and create an exception, you can do something like:
 
 ```cs
@@ -41,7 +41,7 @@ if (!PInvoke.Win32Function())
 
 With that being said, let's move on to the main course... How can we start a process *in* our newly created job object?
 
-### The gotchas of the Process class
+### The Gotchas of the Process Class
 Looking at Microsoft's [documentation](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process?view=net-10.0) for .NET's `Process` class, we see many useful members. We can use a `StartInfo` object to set characteristics of the process before starting it. We can even access the underlying OS handle with `Process.Handle`.
 
 What we *can't* do is manipulate the process's native attribute list.
@@ -186,7 +186,7 @@ By passing `true` to the `ownsHandle` parameter, we relinquished ownership of th
 
 Lastly, it's vital not to forget about the attribute list and the unmanaged memory we allocated for it earlier.
 
-### The complete package
+### The Complete Package
 It took awhile, but we've now constructed a custom solution that can start a system process in a given job object. Putting the whole thing together, it looks like this:
 
 ```cs
