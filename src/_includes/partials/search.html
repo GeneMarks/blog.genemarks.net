@@ -8,4 +8,13 @@
     window.addEventListener("DOMContentLoaded", (event) => {
         new PagefindUI({ element: "#search", showSubResults: true });
     });
+
+    window.addEventListener("keyup", (event) => {
+        if (event.key !== "s" &&
+            event.key !== "f" &&
+            event.key !== "/") return;
+
+        const searchInput = document.getElementsByClassName("pagefind-ui__search-input")[0];
+        searchInput.focus();
+    });
 </script>
