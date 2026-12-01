@@ -5,6 +5,7 @@ strong { @apply text-heading; }
 mark { @apply px-quarter bg-highlight-bg text-highlight-fg; }
 
 a { @apply text-link underline; }
+header>h1>a { @apply text-heading no-underline; }
 a, a>span {
     word-break: break-word;
 }

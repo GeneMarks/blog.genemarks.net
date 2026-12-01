@@ -12,7 +12,7 @@
     --text-step-5: 2.25rem;
 
     /* Spacing */
-    --spacing-body:    140ch;
+    --spacing-body:    165ch;
 
     --spacing-default: 1rem;
     --spacing-double:  calc(var(--spacing-default)*2);
