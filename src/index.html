@@ -4,6 +4,8 @@ layout: layouts/default.html
 
 <p>Welcome to my website~ This blog is a place for me to write about anything that comes to mind, with an emphasis on software and tech.</p>
 
+<p>Press <code>s</code>, <code>f</code>, or <code>/</code> to search the site from any page.</p>
+
 <div class="flex flex-col items-center">
     <img src="/static/habitica-Mon Nov 09 12_09_22 EST 2026.png"
          alt="featured habitica avatar"
@@ -15,6 +17,6 @@ layout: layouts/default.html
 {% set postsLimit = 8 %}
 {% set tableTitle = 'Recent Posts' %}
 {% include "partials/postsList.html" %}
-<div class="-mt-default">
-    <a href="/blog/" class="inline-block">More...</a>
+<div class="-mt-default text-right">
+    <a href="/blog/" class="inline-block">...More</a>
 </div>
