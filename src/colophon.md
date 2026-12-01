@@ -4,7 +4,7 @@ created: "2026-03-07 00:00:00 America/New_York"
 layout: layouts/post.html
 ---
 
-As time goes on, this site continues to grow, shrink, and evolve (and hopefully not devolve). This page will stay updated as the de facto window into the technical and philosophical components that make up the blog.
+This page will stay updated as the window into the technical and philosophical components that make up my blog.
 
 ### Basic Information
 
@@ -13,7 +13,7 @@ As time goes on, this site continues to grow, shrink, and evolve (and hopefully 
 | Source Code | [{{ metadata.sourceUrl }}]({{ metadata.sourceUrl }}) |
 | SSG | [Eleventy](https://www.11ty.dev/) [^2] |
 | CSS Framework | [Tailwind CSS](https://tailwindcss.com/) |
-| Hosting | <a href="https://www.digitalocean.com/" title="DigitalOcean (Not a referral link)"><img src="/uploads/digitalocean.svg" alt="DigitalOcean" class="max-w-28 m-0!"></a> |
+| Hosting | <a target="_blank" href="https://www.digitalocean.com/" title="DigitalOcean (Not a referral link)"><img src="/uploads/digitalocean.svg" alt="DigitalOcean badge" class="max-w-28 m-0!"></a> |
 | Server OS | [Debian 13 "trixie"](https://www.debian.org/) |
 | Syntax Highlighting | [Shiki](https://shiki.style/) |
 | Diagramming | [Mermaid](https://github.com/mermaid-js/mermaid-cli) |
@@ -23,7 +23,7 @@ As time goes on, this site continues to grow, shrink, and evolve (and hopefully 
 | Licensing | [Written content licensed under CC BY-NC-SA 4.0; Source code licensed under MIT]({{ metadata.sourceUrl }}/blob/main/LICENSE) |
 
 ### Privacy
-Privacy and transparency are at the forefront of my mind while developing this site. When you use this site, you may come into contact with:
+Privacy and transparency are at the forefront of my mind while developing this site. When you use this site, you may come in contact with:
 
 - 1 `localStorage` entry for saving your theme preference (if you click the button)
 - 3 `localStorage` entries for saving your commenting information (if you comment)
@@ -101,24 +101,24 @@ This server hosts an instance of [GoatCounter](https://www.goatcounter.com/) tha
 > <cite>[GoatCounter Privacy Policy](https://www.goatcounter.com/help/privacy)</cite>
 
 ### Design Ideology
-I burn through different design phases more often than I'd like to admit. While you might see the site change every once in a while, I hold a few persistent values that aren't going anywhere.
+While you might see the site design change every once in a while, I hold a few persistent values that aren't going anywhere.
 
 #### Simplicity
-The site should be as simple and intuitive as possible. The site is merely a way to present the data to the user in an easily-digestible fashion. I won't use web fonts, icon sets, or animation libraries.
+The site should be as simple and intuitive as possible. The site is merely a way to present the data to the user in an easily-digestible fashion. I won't use web fonts, icon sets, animation libraries, or other flourishes.
 
 #### Usability
-Don't get me wrong, I love wacky or "themed" websites. I grew up on sites like Nitrome and spent countless hours surfing the web via badge clicks. But after being indecisive on this site's layouts and theming, I now target the user experience first.
+Don't get me wrong, I love wacky or "themed" websites. I grew up on sites like Nitrome and spent countless hours surfing the web via badge clicks. With this blog, however, I aim to primarily target user experience, without slipping into the "boring" zone.
 
-The site should be made of simple, left-to-right top-to-bottom pages with elements rooted in the original design of the web that users are familiar with.
+The site should be made of simple, left-to-right top-to-bottom pages with elements rooted in the original foundation of the web that users are familiar with.
 
 #### Accessibility
-Approaching web development from an accessibility standpoint is admittedly not something I had even considered for the majority of my time on the internet. Now, making my work accessible is an ongoing learning experience that I remain committed to. I will strive to keep up with best practices and gladly update the site with improvements for users with disabilities.
+Approaching web development from an accessibility standpoint is admittedly not something I had particularly considered for the majority of my time on the internet. Now, making my work accessible is an ongoing learning experience that I remain committed to. I will strive to keep up with best practices and gladly update the site with improvements for users with disabilities.
 
 ### AI
 This site does not use any generative AI. The source code and articles are always written and reviewed by {{ metadata.authorName }}.
 
 ### Contact
-If you have any questions at all, feel free to drop me a line at [{{ metadata.authorEmail }}](mailto:{{ metadata.authorEmail }}).
+Feel free to drop me a line at [{{ metadata.authorEmail }}](mailto:{{ metadata.authorEmail }}).
 
 [^1]: This service is self-hosted.
-[^2]: I'm not sure what the future holds for 11ty as my go-to SSG. They've recently launched a Kickstarter regarding a rebrand/reshaping that I honestly hold quite skeptical first impressions of. We'll see what happens.
+[^2]: I'm not sure what the future holds for 11ty as my go-to SSG. They recently launched a Kickstarter regarding a rebrand/reshaping. We'll see what happens.
