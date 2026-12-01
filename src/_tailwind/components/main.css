@@ -45,3 +45,4 @@ th, td { @apply p-half; }
 th { @apply bg-table-head-bg; }
 tbody>tr:nth-child(even) { @apply bg-table-even-bg; }
 tbody>tr:nth-child(odd) { @apply bg-table-odd-bg; }
+tbody time { @apply whitespace-nowrap; }
