@@ -18,14 +18,11 @@ eleventyComputed:
 <div class="p-default text-center border border-edge">
     <h2>Tagged "{{ tag }}"</h2>
 
-    <div class="mt-half">
-        <a href="/blog/">Back to all posts ↩︎</a>
-    </div>
-
-    <div class="flex flex-row flex-wrap gap-x-default gap-y-half justify-center mt-default max-w-160 mx-auto">
+    <div class="flex flex-row flex-wrap gap-x-default gap-y-half justify-center mt-default mx-auto">
         {%- for tag in collections.tagList -%}
             <span><a href="/tags/{{ tag | slugify }}/">{{ tag }}</a> ({{ collections[tag].length }})</span>
         {%- endfor -%}
+        <span><a href="/blog/">⨯ Clear Filter</a></span>
     </div>
 </div>
 
