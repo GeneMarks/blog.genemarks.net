@@ -6,17 +6,19 @@ eleventyExcludeFromCollections: ["post"]
 
 <div class="p-default text-center border border-edge">
     <h2>Post Archives</h2>
-
     <p class="mt-default">Here you can view all blog posts in reverse-chronological order or select a specific tag.</p>
-
-    <div class="flex flex-row flex-wrap gap-x-default gap-y-half justify-center mt-default max-w-160 mx-auto">
-        {%- for tag in collections.tagList -%}
-            <span><a href="/tags/{{ tag | slugify }}/">{{ tag }}</a> ({{ collections[tag].length }})</span>
-        {%- endfor -%}
-    </div>
 </div>
 
-{% set posts = collections.postsByCreated %}
-{% set postsLimit = -1 %}
-{% set tableTitle = 'All Posts' %}
-{% include "partials/postsList.html" %}
+<div class="flex flex-col gap-x-double lg:flex-row">
+    <div class="flex flex-row flex-wrap justify-center shrink-0 gap-x-default gap-y-half mt-double lg:flex-col lg:flex-nowrap lg:mb-double lg:justify-normal">
+        <h3 class="hidden lg:block">Tags</h3>
+        {%- for item in collections.tagList -%}
+            <span><a href="/tags/{{ item | slugify }}/">{{ item }}</a> ({{ collections[item].length }})</span>
+        {%- endfor -%}
+    </div>
+
+    {% set posts = collections.postsByCreated %}
+    {% set postsLimit = -1 %}
+    {% set tableTitle = 'All Posts' %}
+    {% include "partials/postsList.html" %}
+</div>
