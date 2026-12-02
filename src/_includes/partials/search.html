@@ -1,20 +1,28 @@
-<script src="/pagefind/pagefind-ui.js"></script>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 
-<div id="search" class="mt-double">
-    <noscript>Please enable Javascript to view search bar.</noscript>
+<div class="mt-double">
+    <pagefind-searchbox hide-shortcut
+                        shortcut="null">
+        <noscript>Please enable Javascript to view search bar.</noscript>
+    </pagefind-searchbox>
 </div>
 
 <script>
-    window.addEventListener("DOMContentLoaded", (event) => {
-        new PagefindUI({ element: "#search", showSubResults: true });
-    });
-
+    // Register custom shortcuts
     window.addEventListener("keyup", (event) => {
         if (event.key !== "s" &&
             event.key !== "f" &&
             event.key !== "/") return;
 
-        const searchInput = document.getElementsByClassName("pagefind-ui__search-input")[0];
+        const searchInput = document.getElementsByClassName("pf-searchbox-input")[0];
         searchInput.focus();
     });
+
+    // Handle esc
+    window.addEventListener("keyup", (event) => {
+        if (event.key !== "Escape") return;
+
+        const searchInput = document.getElementsByClassName("pf-searchbox-input")[0];
+        searchInput.blur();
+    })
 </script>

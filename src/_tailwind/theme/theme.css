@@ -54,6 +54,10 @@
     --color-search-bg:                 var(--color-base);
     --color-search-fg:                 var(--color-fg);
     --color-search-border:             var(--color-edge);
+    --color-search-result-bg:          var(--color-table-odd-bg);
+    --color-search-result-border:      var(--color-link);
+    --color-search-footer-bg:          var(--color-search-result-bg);
+    --color-search-footer-border:      var(--color-search-border);
 
     --color-comment-input-fg:          var(--color-fg);
     --color-comment-input-bg:          var(--color-base);
