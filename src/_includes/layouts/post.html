@@ -8,7 +8,7 @@ layout: layouts/default.html
         <time datetime="{{ created | toIsoDateTime }}" class="italic">{{ created | formatPostCreatedDate }}</time>
     </div>
 
-    {% set postTags = tags | exclude('post') %}
+    {% set postTags = tags | exclude('post') | sort %}
 
     {% if postTags %}
         <div class="mt-quarter mb-double">
