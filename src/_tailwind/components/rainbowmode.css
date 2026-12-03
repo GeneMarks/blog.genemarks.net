@@ -1,55 +1,88 @@
 .rainbowmode a,
 .rainbowmode button {
-    animation: rainbow 2.5s linear;
+    animation: rainbowFlashing 2.5s linear;
     animation-iteration-count: infinite;
 }
 
-@keyframes rainbow {
+.rainbowmode h1:not(:has(a)),
+.rainbowmode h1 a,
+.rainbowmode h2:not(:has(a)),
+.rainbowmode h2 a,
+.rainbowmode h3:not(:has(a)),
+.rainbowmode h3 a,
+.rainbowmode h4:not(:has(a)),
+.rainbowmode h4 a {
+    background: linear-gradient(
+        to right,
+        rgb(255, 0, 0),
+        rgb(255, 255, 0),
+        rgb(0, 255, 0),
+        rgb(0, 255, 255),
+        rgb(0, 0, 255),
+        rgb(255, 0, 255)
+    );
+    background-clip: text;
+    color: transparent;
+    background-size: 400% auto;
+    animation: rainbowScrolling 4s linear infinite;
+}
+
+@keyframes rainbowFlashing {
     100%, 0% {
-        color: rgb(255,0,0);
+        color: rgb(255, 0, 0);
     }
 
     8% {
-        color: rgb(255,150,0);
+        color: rgb(255, 150, 0);
     }
 
     16% {
-        color: rgb(255,255,0);
+        color: rgb(255, 255, 0);
     }
 
     25% {
-        color: rgb(150,255,0);
+        color: rgb(150, 255, 0);
     }
 
     33% {
-        color: rgb(0,255,0);
+        color: rgb(0, 255, 0);
     }
 
     41% {
-        color: rgb(0,255,150);
+        color: rgb(0, 255, 150);
     }
 
     50% {
-        color: rgb(0,255,255);
+        color: rgb(0, 255, 255);
     }
 
     58% {
-        color: rgb(0,150,255);
+        color: rgb(0, 150, 255);
     }
 
     66% {
-        color: rgb(0,0,255);
+        color: rgb(0, 0, 255);
     }
 
     75% {
-        color: rgb(150,0,255);
+        color: rgb(150, 0, 255);
     }
 
     83% {
-        color: rgb(255,0,255);
+        color: rgb(255, 0, 255);
     }
 
     91% {
-        color: rgb(255,0,150);
+        color: rgb(255, 0, 150);
+    }
+}
+
+@keyframes rainbowScrolling {
+    0% {
+        background-position: 400% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
     }
 }
