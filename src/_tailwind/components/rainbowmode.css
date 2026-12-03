@@ -1,30 +1,11 @@
 .rainbowmode a,
-.rainbowmode button {
+.rainbowmode button,
+.rainbowmode h1,
+.rainbowmode h2,
+.rainbowmode h3,
+.rainbowmode h4 {
     animation: rainbowFlashing 2.5s linear;
     animation-iteration-count: infinite;
-}
-
-.rainbowmode h1:not(:has(a)),
-.rainbowmode h1 a,
-.rainbowmode h2:not(:has(a)),
-.rainbowmode h2 a,
-.rainbowmode h3:not(:has(a)),
-.rainbowmode h3 a,
-.rainbowmode h4:not(:has(a)),
-.rainbowmode h4 a {
-    background: linear-gradient(
-        to right,
-        rgb(255, 0, 0),
-        rgb(255, 255, 0),
-        rgb(0, 255, 0),
-        rgb(0, 255, 255),
-        rgb(0, 0, 255),
-        rgb(255, 0, 255)
-    );
-    background-clip: text;
-    color: transparent;
-    background-size: 400% auto;
-    animation: rainbowScrolling 4s linear infinite;
 }
 
 @keyframes rainbowFlashing {
@@ -74,15 +55,5 @@
 
     91% {
         color: rgb(255, 0, 150);
-    }
-}
-
-@keyframes rainbowScrolling {
-    0% {
-        background-position: 400% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
     }
 }
