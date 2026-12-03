@@ -5,19 +5,19 @@
 ></button>
 
 <script>
-    const key = "theme";
-    const states = ["system", "dark", "light"];
+    const KEY = "theme";
+    const STATES = ["system", "dark", "light"];
     const themeToggle = document.getElementById("themeToggle");
 
     function getCurrentTheme() {
-        return localStorage.getItem(key) ?? "system";
+        return localStorage.getItem(KEY) ?? "system";
     }
 
     function setThemeState(state) {
         if (state === "system") {
-            localStorage.removeItem(key);
+            localStorage.removeItem(KEY);
         } else {
-            localStorage.setItem(key, state);
+            localStorage.setItem(KEY, state);
         }
     }
 
@@ -33,10 +33,10 @@
 
     themeToggle?.addEventListener("click", () => {
         const current = getCurrentTheme();
-        const next = states[(states.indexOf(current) + 1) % states.length];
+        const next = STATES[(STATES.indexOf(current) + 1) % STATES.length];
 
         setThemeState(next);
-        applyTheme();
+        window.applyTheme();
         applyThemeToggleText(next);
     });
 </script>
