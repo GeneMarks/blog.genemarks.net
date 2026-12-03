@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"{% if rainbowMode %} class="rainbowmode"{% endif %}>
     <head>
         <script data-goatcounter="https://{{ metadata.goatCounterHost }}/count"
                 async src="//{{ metadata.goatCounterHost }}/count.js"></script>
@@ -28,6 +28,10 @@
     </head>
 
     <body class="leading-default text-step-1 text-fg font-sans bg-base">
+        {% if music %}
+        <audio src="/static/audio/{{ music }}.mp3" autoplay></audio>
+        {% endif %}
+
         <div class="max-w-body w-full mx-auto px-default">
             {% include "partials/header.html" %}
 
