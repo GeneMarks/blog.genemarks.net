@@ -11,9 +11,9 @@ layout: layouts/default.html
     {% set postTags = tags | exclude('post') %}
 
     {% if postTags %}
-        <div>
+        <div class="mt-quarter mb-double">
             {%- for tag in postTags -%}
-                <a href="/tags/{{ tag | slugify }}">{{ tag }}</a>{{ ', ' if not loop.last }}
+                <code><a href="/tags/{{ tag | slugify }}">{{ tag }}</a></code>{{ ' ' if not loop.last }}
             {%- endfor -%}
         </div>
     {% endif %}
