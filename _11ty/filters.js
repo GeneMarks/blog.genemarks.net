@@ -1,4 +1,5 @@
 import { asLuxonUTC } from "./utils.js";
+import build from "../src/_data/build.js";
 
 export default async function(config) {
 
@@ -15,5 +16,8 @@ export default async function(config) {
 
     config.addFilter("formatPostCreatedDate", (value) =>
         asLuxonUTC(value).toFormat("dd LLL, yyyy"));
+
+    config.addFilter("cacheBust", (value) =>
+        `${value}?v=${build.shortHash}`);
 
 }

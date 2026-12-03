@@ -4,4 +4,5 @@ const latestGitCommitHash = execSync('git rev-parse HEAD').toString().trim();
 
 export default {
     hash: latestGitCommitHash,
+    shortHash: latestGitCommitHash.slice(0, 7),
 }
