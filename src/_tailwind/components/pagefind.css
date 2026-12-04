@@ -1,3 +1,4 @@
+/* Custom Styling */
 pagefind-searchbox { @apply block min-h-12; }
 
 pagefind-searchbox .pf-searchbox { @apply text-left; }
@@ -12,3 +13,31 @@ pagefind-searchbox .pf-searchbox-result-excerpt { @apply text-fg; }
 
 pagefind-searchbox .pf-searchbox-footer { @apply flex justify-center gap-double mt-half p-half bg-search-footer-bg border border-search-footer-border; }
 pagefind-searchbox .pf-searchbox-footer .pf-searchbox-footer-hint>span { @apply font-bold; }
+
+
+/* pagefind-component-ui.css Rules */
+
+:is(*, #\#):is(*, #\#):is(*, #\#) [class^="pf-"][hidden],
+:is(*, #\#):is(*, #\#):is(*, #\#) [class*=" pf-"][hidden] {
+    display: none;
+}
+
+[data-pf-hidden] {
+    display: none !important;
+}
+
+[data-pf-suppressed] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+[data-pf-sr-hidden] {
+    clip: rect(0 0 0 0) !important;
+    -webkit-clip-path: inset(100%) !important;
+    clip-path: inset(100%) !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    white-space: nowrap !important;
+    width: 1px !important;
+}
